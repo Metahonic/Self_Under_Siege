@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cwmm4g4opp0fy"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_mqafp"]
+
+[resource]
+albedo_color = Color(0.3164319, 0.3164319, 0.31643188, 1)
+albedo_texture = SubResource("PlaceholderTexture2D_mqafp")

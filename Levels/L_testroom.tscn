@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dm0foco558okb"]
+
+[ext_resource type="Material" uid="uid://cwmm4g4opp0fy" path="res://Materials/M_default.tres" id="1_0l0ag"]
+[ext_resource type="Script" uid="uid://bmlvfhwu5iwqd" path="res://Scripts/Player_controller.gd" id="2_mqafp"]
+[ext_resource type="Material" uid="uid://bopf83oyxawjh" path="res://Materials/M_black.tres" id="2_wpbuj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wycti"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0l0ag"]
+sky_material = SubResource("ProceduralSkyMaterial_wycti")
+
+[sub_resource type="Environment" id="Environment_wpbuj"]
+background_mode = 2
+sky = SubResource("Sky_0l0ag")
+glow_enabled = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6snss"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6snss"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6snss"]
+
+[node name="Main" type="Node3D" unique_id=1728419304]
+
+[node name="World" type="Node3D" parent="." unique_id=340382730]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=1500599673]
+environment = SubResource("Environment_wpbuj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" unique_id=298711192]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Environment" type="Node3D" parent="." unique_id=1895249751]
+
+[node name="Ground" type="CSGBox3D" parent="Environment" unique_id=1849704354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5019682, 0)
+use_collision = true
+size = Vector3(20, 1, 20)
+material = ExtResource("1_0l0ag")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1257616624]
+script = ExtResource("2_mqafp")
+
+[node name="CameraPivot" type="Node3D" parent="CharacterBody3D" unique_id=2106609366]
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraPivot" unique_id=2138611637]
+transform = Transform3D(1, 0, 0, 0, 0.5168948, 0.85604894, 0, -0.85604894, 0.5168948, 0, 4.9140177, 3)
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1831578160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_6snss")
+
+[node name="Eyes" type="MeshInstance3D" parent="CharacterBody3D/PlayerMesh" unique_id=1255671714]
+transform = Transform3D(0.77672255, 0, 0, 0, 0.5133985, 0, 0, 0, 0.6209438, 0, 0.54392076, 0.26462173)
+material_override = ExtResource("2_wpbuj")
+mesh = SubResource("BoxMesh_6snss")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=355037022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_6snss")
